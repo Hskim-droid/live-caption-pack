@@ -1,0 +1,12 @@
+'use strict';
+const $=id=>document.getElementById(id), cap=32768;
+let generation=0;
+const labels={elapsed_seconds:'교정 시간(초)',reviewed_segments:'검토 구간 수',independently_found_omissions:'직접 발견한 의미 누락',independently_found_reversals_or_number_errors:'반대 의미·수치 오류',edited_segments:'수정 구간 수'};
+const valid=x=>BXMetricsSchema.valid(x);
+const show=x=>x===null?'미측정':String(x), diff=x=>x.comparable?String(x.reuse-x.first):'비교 불가(미측정)';
+async function read(input){const f=input.files[0];if(!f||f.size>cap)throw new Error('32KiB 이하의 JSON 파일을 선택하세요.');let raw;try{raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await f.arrayBuffer())}catch{throw new Error('UTF-8 JSON 파일만 비교할 수 있습니다.')}return valid(BXMetricsSchema.parse(raw));}
+function resetResult(){ $('result').hidden=true;$('status').textContent='';$('rows').replaceChildren();$('context').replaceChildren(); }
+function clear(){ generation++;$('form').reset();resetResult(); }
+$('cancel').onclick=clear;
+$('first').addEventListener('change',()=>{generation++;resetResult()});$('reuse').addEventListener('change',()=>{generation++;resetResult()});
+$('form').onsubmit=async e=>{e.preventDefault();resetResult();const turn=++generation;try{const [first,reuse]=await Promise.all([read($('first')),read($('reuse'))]);if(turn!==generation)return;if(first.record_id===reuse.record_id)throw new Error('같은 기록을 두 번 비교할 수 없습니다.');if(first.comparison.stage!=='first'||reuse.comparison.stage!=='reuse_different_input'||first.comparison.code!==reuse.comparison.code)throw new Error('같은 비교 코드의 첫 사용 1개와 다른 입력 재사용 1개가 필요합니다.');if(first.kind!==reuse.kind)throw new Error('실제·합성·미확인 표본을 섞어 비교할 수 없습니다.');const ctx=[['표본',first.kind],['첫 사용에서 같은 작업 재개',first.work_reopened],['재사용에서 같은 작업 재개',reuse.work_reopened],['비교 코드',first.comparison.code]];for(const [k,v]of ctx){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;$('context').append(dt,dd)}for(const k of Object.keys(labels)){const a=first[k],b=reuse[k],tr=document.createElement('tr');for(const v of [labels[k],show(a),show(b),diff({first:a,reuse:b,comparable:a!==null&&b!==null})]){const td=document.createElement('td');td.textContent=v;tr.append(td)}$('rows').append(tr)}$('notice').textContent='아래는 집계값의 나란한 표시입니다. 차이는 인과적 효과를 뜻하지 않습니다.';$('result').hidden=false}catch(err){if(turn===generation){clear();$('status').textContent=err.message||'비교하지 못했습니다.';}}};

@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+html{background:#182019;color:white;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+body{margin:0}
+header{display:flex;align-items:center;gap:12px;padding:18px 26px;color:#bbc5bd}
+#status{margin-left:auto;font-size:14px;color:#c5deba}
+main{max-width:940px;margin:0 auto;padding:14px 26px}
+article{border-bottom:1px solid #394338;padding:18px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+#feed article:last-child{border:0}
+h2{font-size:.83rem;color:#c5cfbb;font-weight:550;margin:0 0 .55rem}
+p{margin:.15rem 0;font-size:clamp(1.3rem,3.4vw,2.1rem)}
+.tail{color:#a4b2a0}
+.translated{margin-top:8px;color:#b5e7c7;font-size:1.22rem}
+.draft{color:#ffd9a9}
+#empty{font-size:1.05rem;color:#c7cec5}
+html.stage{background:black}
+.stage main{max-width:94%;display:flex;align-items:center;justify-content:center;min-height:75vh;text-align:center}
+.stage p{font-size:clamp(2rem,4.1vw,4.3rem)}
+.stage .translated{font-size:clamp(1.7rem,3.4vw,3.5rem)}
+.stage header{font-size:13px}
+@media(max-width:540px){header,main{padding:12px}h2{font-size:.82rem}.translated{font-size:1.05rem}}

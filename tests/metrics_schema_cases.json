@@ -1,0 +1,22 @@
+[
+  {"id":"valid_timer","valid":true},
+  {"id":"timing_bogus","set":{"timing":"bogus"},"valid":false},
+  {"id":"timer_boolean","set":{"timer_resumes":true},"valid":false},
+  {"id":"timer_fraction","set":{"timer_resumes":1.5},"valid":false},
+  {"id":"timer_max","set":{"timer_resumes":1000000},"valid":false},
+  {"id":"elapsed_zero","set":{"elapsed_seconds":0},"valid":false},
+  {"id":"elapsed_null_manual","set":{"elapsed_seconds":null},"valid":false},
+  {"id":"elapsed_with_unknown","set":{"timing":"unknown"},"valid":false},
+  {"id":"count_boolean","set":{"edited_segments":true},"valid":false},
+  {"id":"count_over_reviewed","set":{"edited_segments":5},"valid":false},
+  {"id":"count_with_zero_reviewed","set":{"reviewed_segments":0,"edited_segments":0},"valid":false},
+  {"id":"completed_without_review","set":{"reviewed_segments":0},"valid":false},
+  {"id":"reviewed_null_with_omission","set":{"reviewed_segments":null,"independently_found_omissions":0},"valid":false},
+  {"id":"missing_field","drop":"kind","valid":false},
+  {"id":"wrong_code","comparison":{"code":"OB2-INVALID999"},"valid":false},
+  {"id":"unlinked_code","comparison":{"stage":"unlinked"},"valid":false},
+  {"id":"wrong_stage","comparison":{"stage":"repeat"},"valid":false},
+  {"id":"wrong_id","set":{"record_id":"2026-12-18T00:00:00Z"},"valid":false},
+  {"id":"wrong_kind","set":{"kind":"mixed"},"valid":false},
+  {"id":"valid_unknown_unmeasured","set":{"elapsed_seconds":null,"timing":"unknown","outcome":"stopped","reviewed_segments":0,"independently_found_omissions":null,"independently_found_reversals_or_number_errors":null,"edited_segments":null},"valid":true}
+]

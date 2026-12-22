@@ -1,0 +1,13 @@
+:root{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#172018;background:#f7f8f4}*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:42px auto;padding:0 24px 44px}.eyebrow{color:#567347;font-weight:700;font-size:13px;letter-spacing:.06em}h1{margin:8px 0 14px;font-size:32px}form{display:grid;gap:14px;margin:24px 0}label{display:grid;gap:6px}input{padding:9px;border:1px solid #aeb9aa;border-radius:7px;background:white}button{font:inherit;padding:10px 14px;border:0;border-radius:8px;background:#315c2c;color:white;font-weight:700;cursor:pointer}.quiet{background:#e8ece5;color:#263323;margin-left:8px}#status{color:#9b2727;line-height:1.5}#result{margin-top:22px;padding:18px;background:#fff;border:1px solid #d6ddd2;border-radius:12px}dl{display:grid;grid-template-columns:max-content 1fr;gap:7px 14px}dt{font-weight:700}dd{margin:0}table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;padding:10px;border-bottom:1px solid #d6ddd2;vertical-align:top}.limit{line-height:1.55;color:#4d574c}@media(max-width:560px){main{margin:24px auto;padding-inline:16px}h1{font-size:27px}table{font-size:14px}}
+main,form,dl,dd,label,input{min-width:0}
+#result td,#result dd{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+@media(max-width:480px){
+ main{padding-inline:12px}
+ #result{padding:12px}
+ #result dl{grid-template-columns:1fr;gap:3px}
+ #result dd{margin-bottom:7px}
+ table{font-size:13px;table-layout:fixed}
+ th:first-child{width:30%}
+ th:last-child{width:27%}
+ th,td{padding:8px 4px;overflow-wrap:anywhere}
+}

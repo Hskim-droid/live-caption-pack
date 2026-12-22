@@ -1,0 +1,16 @@
+:root{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#172018;background:#f7f8f4}*{box-sizing:border-box}body{margin:0}main{max-width:720px;margin:42px auto;padding:0 24px 44px}.eyebrow{color:#567347;font-weight:700;font-size:13px;letter-spacing:.06em}h1{margin:8px 0 14px;font-size:32px}.intro,.hint{line-height:1.65;color:#4d574c}.notice{display:grid;gap:5px;padding:16px;background:#e8f1e4;border-radius:12px;line-height:1.5}form{display:grid;gap:16px;margin-top:20px}fieldset{display:grid;gap:12px;padding:17px;border:1px solid #d6ddd2;border-radius:12px;background:white}legend{font-weight:700;padding:0 5px}label{display:grid;gap:6px;line-height:1.4}fieldset>label:has(input[type=radio]){display:flex;align-items:center;gap:8px}input,select,button{font:inherit}input[type=number],select{padding:9px;border:1px solid #aeb9aa;border-radius:7px;background:white}.clock{font:500 42px ui-monospace,monospace;margin:0}button,.actions a{padding:10px 14px;border:0;border-radius:8px;background:#315c2c;color:white;font-weight:700;text-decoration:none;cursor:pointer;text-align:center}.quiet{background:#e8ece5;color:#263323}.consent{padding:13px;background:#fff7d9;border-radius:8px}.actions{display:flex;align-items:center;gap:14px}.actions a{background:transparent;color:#315c2c;padding:0}button:disabled{opacity:.5;cursor:not-allowed}#status{color:#315c2c;line-height:1.5}@media(max-width:560px){main{margin:24px auto;padding-inline:16px}h1{font-size:27px}.actions{align-items:flex-start;flex-direction:column}}
+form,fieldset,label,input,select,.actions>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+input[type=number],select{box-sizing:border-box;width:100%}
+#status{font-weight:600;line-height:1.6}
+
+[hidden]{display:none!important}
+#comparisonCodeBox,#reuseBox{display:grid;gap:12px;min-width:0}
+#comparisonCodeBox p{margin:0}#comparisonCodeBox button{justify-self:start}
+#comparisonCode{border-radius:7px;border:1px solid #aeb9aa;padding:10px;letter-spacing:.045em;font-family:ui-monospace,monospace}
+#comparisonCode:read-only{background:#f2f6ef}
+#firstMetrics{width:100%;padding:8px 0}
+#codeState:empty{display:none}
+.affirm,.consent{display:flex;gap:9px;align-items:flex-start}
+input[type=checkbox],input[type=radio]{flex:none;width:17px;height:17px;margin:3px 0 0;accent-color:#315c2c}
+label:has(input[type=radio]){align-items:flex-start}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #376725;outline-offset:3px}

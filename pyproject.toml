@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "live-caption-pack"
+version = "0.2.1"
+description = "오픈박스 2 · 번역 — 한국어와 영어 자막을 로컬에서 번역하고 대조합니다."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+openbox-translate = "caption_pack.cli:main"
+
+[project.optional-dependencies]
+editor = ["fastapi>=0.115.7,<1", "uvicorn>=0.34.2,<1", "websockets>=15,<17"]
+mcp = ["mcp>=1.23.1,<2"]
+argos = ["ctranslate2>=4.6,<5", "sentencepiece>=0.2,<1"]
+test = ["httpx>=0.28.1,<1"]
+mlx = ["mlx-whisper==0.4.3; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[tool.setuptools.packages.find]
+include = ["caption_pack*"]

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>오픈박스 2 · 작업 지표</title>
+<link rel="stylesheet" href="measure.css"><script defer src="metrics_schema.js"></script><script defer src="measure.js"></script>
+</head>
+<body>
+<main>
+  <p class="eyebrow">오픈박스 2 · 선택 기록</p>
+  <h1>자막 교정 경험 기록</h1>
+  <p class="intro">교정을 시작할 때 이 탭에서 시간을 재세요. 기록에는 자막과 파일명을 넣지 않습니다.</p>
+  <section class="notice"><strong>측정 대상</strong><span>번역 초안을 사람이 원문과 대조해 고친 한 번의 작업입니다. 합성 연습과 실제 작업을 구분해 주세요.</span></section>
+  <form id="form" autocomplete="off">
+    <fieldset><legend>작업 구분</legend>
+      <label><input name="kind" type="radio" value="actual"> 실제 자막 작업</label>
+      <label><input name="kind" type="radio" value="synthetic"> 합성 연습</label>
+      <label><input name="kind" type="radio" value="unknown" checked> 구분할 수 없음</label>
+    </fieldset>
+    <fieldset><legend>시간</legend>
+      <p id="clock" class="clock">00:00</p>
+      <button id="toggle" type="button">교정 시간 시작</button>
+      <button id="reset" type="button" class="quiet">다시 측정</button>
+      <label>직접 입력한 교정 시간(초)<input id="seconds" type="number" min="1" max="86400" step="1" inputmode="numeric" placeholder="타이머 대신 직접 잰 경우만"></label>
+    </fieldset>
+    <fieldset><legend>검토 결과</legend><p class="hint">다른 일을 할 때는 일시 정지를 누르세요. 시간을 재지 않았으면 빈칸으로 두세요.</p>
+      <label>검토한 구간 수<input id="reviewed" type="number" min="0" max="999999" step="1" required></label>
+      <p class="hint">자동 경고와 별개로 원문과 번역문을 직접 대조한 결과만 적으세요. 각 항목에서 문제를 발견한 구간을 한 번씩 셉니다. 없으면 0, 확인하지 않았으면 빈칸으로 두세요.</p>
+      <label>의미가 빠진 구간 수<input id="omitted" type="number" min="0" max="999999" step="1"></label>
+      <label>반대 의미나 수치 오류가 있는 구간 수<input id="meaning" type="number" min="0" max="999999" step="1"></label>
+      <label>수정한 구간 수<input id="edited" type="number" min="0" max="999999" step="1"></label>
+      <label>작업을 완료했나요?<select id="outcome" required><option value="">선택하세요</option><option value="completed">완료</option><option value="paused">중단 후 재개 예정</option><option value="stopped">중단</option></select></label>
+      <label>다른 사람의 도움을 받았나요?<select id="assistance"><option value="unknown">미확인</option><option value="none">혼자 교정</option><option value="person">도움 받음</option></select></label>
+      <label>이 작업을 중단했다가 다시 열었나요?<select id="resumed"><option value="unknown">미확인</option><option value="yes">저장한 작업을 이어서 교정</option><option value="no">처음 열어서 교정</option></select></label>
+      <label>이 도구가 도움이 되었나요?<select id="help"><option value="unknown">판단하지 않음</option><option value="yes">도움 됨</option><option value="no">도움 안 됨</option></select></label>
+    </fieldset>
+    <fieldset><legend>첫 사용 · 다른 입력 재사용 비교 (선택)</legend>
+      <label>이 기록의 단계<select id="comparisonStage"><option value="unlinked">비교하지 않음</option><option value="first">첫 사용</option><option value="reuse_different_input">다른 자막 입력으로 재사용</option></select></label>
+      <div id="comparisonCodeBox" hidden>
+        <p id="firstHint" class="hint">내려받은 첫 사용 파일을 보관하세요. 다음에 다른 자막을 검토할 때 이 파일로 두 기록을 연결합니다.</p>
+        <div id="reuseBox" hidden>
+          <label>첫 사용 지표 파일에서 코드 가져오기<input id="firstMetrics" type="file" accept=".json,application/json"></label>
+          <p class="hint">파일이 없으면 보관한 코드를 직접 입력해도 됩니다. 코드를 잃었거나 같은 작업을 이어 가는 경우 ‘비교하지 않음’을 선택하세요.</p>
+          <label class="affirm"><input id="differentInput" type="checkbox"> 첫 사용 때와 다른 자막을 검토했습니다.</label>
+          <button type="button" class="quiet" id="forgetFirst">코드 지우기</button>
+        </div>
+        <label>비교 코드<input id="comparisonCode" maxlength="14" spellcheck="false" autocomplete="off" placeholder="OB2- 뒤에 영문과 숫자 10자리"></label>
+        <button id="newComparisonCode" type="button" class="quiet">첫 사용용 새 코드 만들기</button>
+        <p class="hint" id="codeState" role="status"></p>
+      </div>
+      <p class="hint">타이머의 일시 정지/계속과 작업 파일을 다시 여는 일은 다릅니다. 이 기록은 고유 사용자 수나 정확도를 증명하지 않습니다.</p>
+    </fieldset>
+    <label class="consent"><input id="consent" type="checkbox"> 위의 집계값과 무작위 기록·비교 코드만 내보냅니다. 텍스트와 파일 정보는 포함하지 않습니다.</label>
+    <div class="actions"><button id="export" type="submit" disabled>익명 지표 JSON 내려받기</button><a href="compare.html" target="_blank" rel="noopener noreferrer">두 기록 비교 ↗</a></div>
+  </form>
+  <p id="status" role="status"></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* Entry for local subtitles. Reuse the full editor's typography and cue grid. */
+:root{--accent:#b63f16;--muted:#5c665e}
+button,a,select,label,input{touch-action:manipulation}
+.toolbar{gap:14px;flex-wrap:wrap;padding:12px 14px}
+.pick{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#555e53;white-space:nowrap}
+select{background:var(--paper);border:1px solid #d4d9cf;border-radius:8px;min-height:39px;padding:6px 9px;font-weight:500;font-size:14px;color:var(--ink);max-width:100%}
+#practice{color:#465748;font-size:13px;text-decoration:underline;text-decoration-color:#b6c0b5;text-underline-offset:4px}
+#instruction,.tip,footer{font-size:13px;color:var(--muted)}
+#instruction{flex:1}
+.filters{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:15px 1px 10px}
+#nextGap{flex:none}
+#status{background:var(--mint);color:#15553d;border-radius:8px;margin-bottom:12px;font-size:14px;padding:10px 13px}
+#status.problem,#pasteError{color:#922f0c;background:#fff0e4}
+#pasteError:not(:empty){margin-top:12px;padding:8px}
+.cell.source{cursor:text;user-select:text;padding-right:15px}
+.edit-target{padding:12px 6px}
+.edit-target textarea,dialog textarea{display:block;width:100%;border:1px solid #d9dfd5;border-radius:8px;line-height:1.5;background:#fdfdfa;padding:8px 11px;resize:vertical;min-height:48px}
+textarea:focus{background:white}
+textarea::placeholder{color:#747a72;font-size:14px}
+.reason{margin:5px 1px 0;color:#9b3814;font-size:12px}
+.flag .edit-target textarea{border-color:#db8a65}
+.cue:focus-within{background:#f6f8f2;box-shadow:inset 3px 0 #59826a}
+.state label{white-space:nowrap;cursor:pointer;min-height:34px;font-size:13px;gap:6px}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--green);margin:0;flex:none}
+.state label:has(input:disabled){cursor:default;background:#f5f6f2;color:#747b70}
+#page{font-size:13px;font-variant-numeric:tabular-nums}
+.links,.move{display:flex;align-items:center;flex-wrap:wrap;gap:9px 15px}
+.links a,.move a{color:#245741;text-underline-offset:3px}
+dialog{width:min(590px,95vw);max-height:90dvh;overscroll-behavior:contain}
+dialog p,dialog ol{line-height:1.65}
+dialog ol{padding-left:20px;font-size:14px}
+dialog li+li{margin-top:10px}
+dialog .tip{margin-top:8px}
+dialog label{display:block;font-size:14px;font-weight:600;margin:16px 0 7px}
+dialog .allow,#scopeList label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
+dialog .allow{background:#f0f2eb;padding:11px;border-radius:9px}
+dialog input[type=checkbox]{margin-top:2px}
+dialog textarea{font-size:14px;background:#fafbf8;padding:11px}
+dialog .move{margin-top:12px;gap:8px}
+.move .tip{margin-top:0}
+#hint,#copyOutStatus{font-size:13px;margin-top:6px}
+#scopeList{max-height:158px;overflow-y:auto;padding:7px 0;border-block:1px solid var(--line);margin-top:13px}
+#scopeList label{font-weight:400;margin:0;padding:5px;white-space:pre-wrap}
+#scopeList label:hover{background:#f8faf7}
+#scopeList span{min-width:0}
+#output textarea,#prompt{font-family:var(--mono);font-size:13px;tab-size:5}
+@media(min-width:761px) and (max-width:1080px){
+ .toolbar{gap:9px}
+ .toolbar .grow{display:none}
+ .toolbar #assist{margin-left:auto}
+ .pick{gap:5px}
+ .state{padding-inline:9px}
+}
+@media(max-width:760px){
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:10px;padding:12px}
+ .pick{display:grid;gap:4px}
+ .toolbar select{padding:5px;min-height:40px;width:100%;font-size:14px}
+ .toolbar #direction{grid-column:1/-1;grid-row:1}
+ .toolbar #assist,.toolbar #practice{padding:7px 5px;font-size:14px;gap:6px}
+ .toolbar #assist{grid-column:2}
+ #practice[hidden]+#assist{grid-column:1/-1}
+ .filters{align-items:center;margin-top:13px;gap:9px}
+ #instruction{font-size:12px}
+ .edit-target{grid-column:1/-1;padding:0}
+ .edit-target textarea{font-size:16px}
+ .cell.source{padding:0}
+ .time{gap:6px}
+ .time small{display:inline}
+ .actions{flex-wrap:wrap}
+ .state label{padding:5px 7px;min-height:37px}
+ footer .links{margin:8px 0}
+}
+@media(max-width:470px){
+ .toolbar #assist svg{display:none}
+ .actions svg{display:none}
+ #assist{white-space:normal}
+ .toolbar select{font-size:13px}
+ .filebar .actions button{padding-inline:8px}
+ .modal-foot{flex-wrap:wrap}
+ .titleline{flex-wrap:wrap}
+ .filters{gap:9px}
+ .wrap{width:calc(100% - 26px)}
+ #nextGap{font-size:12px;padding-inline:8px}
+}
+@media(max-width:350px){
+ .toolbar #practice{white-space:normal}
+ .toolbar #assist{font-size:13px}
+ .toolbar{padding:8px;gap:7px}
+ .pick{font-size:12px}
+ .time small{display:block}
+ .brand{font-size:14px}
+ #help{font-size:12px;padding:6px}
+}

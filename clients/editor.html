@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>번역 자막 · 오픈박스 2</title>
+<link rel="stylesheet" href="/clients/editor.css">
+<script defer src="/clients/editor.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="box" viewBox="0 0 32 32"><path d="M3 10 16 4l13 6-13 6zM3 10v12l13 6V16M29 10v12l-13 6M9 13l13-6" stroke-width="2.2"/></symbol>
+<symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v1M3 18l2-6a2 2 0 0 1 2-1h15l-2 7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 19V5a2 2 0 0 1 2-2h14v14H5a2 2 0 1 0 0 4h15M8 3v14m3-10h5"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h18l-5-5m5 13H3l5 5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-6-6 6 6-6 6"/></symbol>
+<symbol id="wand" viewBox="0 0 24 24"><path d="M3 7h9M3 12h7M3 17h5M16 8l1.7 4.3L22 14l-4.3 1.7L16 20l-1.7-4.3L10 14l4.3-1.7zM18 3v3m-1.5-1.5h3"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l1-5L17 3q1-1 2 0l2 2q1 1 0 2L9 19z"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 10-11"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 8v5m0 3v.01M3 12a9 9 0 1 1 18 0 9 9 0 0 1-18 0Z"/></symbol>
+<symbol id="re" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></symbol>
+<symbol id="session" viewBox="0 0 24 24"><path d="M4 10v4m4-7v10m4-14v18m4-14v10m4-7v4"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3zm8 0v6h5M9 13h6m-6 4h4"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .4-1 2m0 2v.01"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12m-12 0L18 6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</defs></svg>
+<header class="mast">
+  <div class="wrap top">
+    <div class="brand"><svg class="brand-icon"><use href="#box"/></svg>오픈박스 <span class="edition">2</span><span class="slash">/</span>번역</div>
+    <span class="grow"></span>
+    <span class="runtime" id="engine">연결 중</span>
+    <button id="sessionBtn" class="plain" title="회의 연결"><svg><use href="#session"/></svg><span>회의 연결</span></button>
+    <button id="helpBtn" class="square plain" aria-label="사용 방법"><svg><use href="#help"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="filebar">
+    <div class="identity">
+      <div id="category">자막 편집</div>
+      <div class="titleline"><h1 id="fileTitle">번역 자막</h1><span id="demoBadge" hidden>예시</span></div>
+      <p id="summary"></p>
+      <p id="reviewStats" class="hint" aria-live="polite">검토 수치는 파일을 연 뒤 표시됩니다.</p>
+    </div>
+    <div class="actions">
+      <button id="fileBtn"><svg><use href="#open"/></svg>파일 열기</button>
+      <button id="saveBtn" class="primary"><svg><use href="#export"/></svg>내보내기</button>
+    </div>
+  </section>
+  <div id="serverInfo" role="status" hidden></div>
+  <div id="work" aria-busy="true">
+    <section class="toolbar" aria-label="번역 도구">
+      <div class="direction"><strong id="sourceName">한국어</strong><svg><use href="#arrow"/></svg><strong id="destName">영어</strong></div>
+      <button id="termBtn" class="plain"><svg><use href="#book"/></svg>용어집 <span id="termCount">0</span></button>
+      <span class="grow"></span><button id="auto" class="accent"><svg><use href="#wand"/></svg><span id="autoTitle">자동 번역</span></button>
+      <button hidden id="stop">중지</button>
+    </section>
+    <section class="filters">
+      <div id="tabs" aria-label="구간 필터"></div>
+      <label class="lookup"><svg><use href="#search"/></svg><input id="filterText" type="search" placeholder="원문·번역 검색" aria-label="원문과 번역 검색"></label>
+    </section>
+    <section class="sheet" aria-label="번역 검토">
+      <div class="heads grid" aria-hidden="true"><span>구간</span><span id="leftLabel">원문</span><span id="rightLabel">번역문</span><span>검토 상태</span></div>
+      <div id="rows"></div>
+    </section>
+    <div class="foot">
+      <div class="track"><progress value="0" max="1" id="progress"></progress><span id="counts"></span></div>
+      <div id="pages"></div>
+    </div>
+  </div>
+  <footer><span>슈뢰딩거 · 오픈박스 2</span><span><a href="/clients/measure.html" target="_blank" rel="noopener noreferrer">교정 시간·누락 기록 ↗</a> · <a href="/clients/compare.html" target="_blank" rel="noopener noreferrer">첫 사용·재사용 비교 ↗</a> · 작업 내용은 이 창에만 남습니다. 계속하려면 작업 사본을 저장하세요.</span></footer>
+</main>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <div class="modal-head"><h2 id="panelTitle"></h2><button class="square plain" aria-label="닫기" id="closePanel"><svg><use href="#x"/></svg></button></div>
+  <div id="panelBody"></div><div id="panelStatus" role="alert" hidden></div><div class="modal-foot" id="panelActions"></div>
+</dialog>
+<noscript>로컬 편집기를 열려면 브라우저의 JavaScript를 사용하세요.</noscript>
+</body>
+</html>
