@@ -1,5 +1,5 @@
 # Tested for the local web editor and tests. See pyproject.toml for optional extras.
 fastapi==0.115.7
 uvicorn==0.34.2
-websockets==15.0.1
+websockets==17.4
 httpx==0.28.1
