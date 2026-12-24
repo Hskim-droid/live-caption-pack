@@ -20,7 +20,7 @@ Issues = "https://github.com/Hskim-droid/live-caption-pack/issues"
 openbox-translate = "caption_pack.cli:main"
 
 [project.optional-dependencies]
-editor = ["fastapi>=0.115.7,<1", "uvicorn>=0.34.2,<1", "websockets>=15,<17"]
+editor = ["fastapi>=0.115.7,<1", "uvicorn>=0.34.2,<1", "websockets>=15,<18"]
 mcp = ["mcp>=1.23.1,<2"]
 argos = ["ctranslate2>=4.6,<5", "sentencepiece>=0.2,<1"]
 test = ["httpx>=0.28.1,<1"]
