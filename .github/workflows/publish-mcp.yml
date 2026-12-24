@@ -13,7 +13,7 @@ jobs:
       MCP_PUBLISHER_VERSION: v1.8.26
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install cosign
         uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
