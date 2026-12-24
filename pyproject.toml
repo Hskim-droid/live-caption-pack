@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "live-caption-pack"
-version = "0.2.1"
+version = "0.2.2"
 description = "오픈박스 2 · 번역 — 한국어와 영어 자막을 로컬에서 번역하고 대조합니다."
 requires-python = ">=3.11"
 dependencies = []
