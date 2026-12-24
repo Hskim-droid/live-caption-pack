@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run offline unit tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 -B -m unittest discover -s tests -p "test_*.py"
+
+      - name: Smoke CLI inspect (EN SRT & KO VTT)
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 -B -m caption_pack inspect examples/meeting.srt --src en --terms examples/terms.json
+          python3 -B -m caption_pack inspect examples/briefing.vtt --src ko
+
+      - name: Zero-PII and local-path gate
+        run: |
+          if grep -rnE '/Users/|/Volumes/|/private/|@gmail\.com' --exclude-dir=.git --exclude=LICENSE --exclude-dir=.github . ; then
+            echo "Forbidden local path or email detected" >&2
+            exit 1
+          fi
+          echo "ZERO_PII_GATE_OK"

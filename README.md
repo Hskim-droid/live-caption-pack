@@ -34,3 +34,5 @@ python3 -B -m caption_pack inspect examples/briefing.vtt --src ko
 
 ## License
 MIT License. See [LICENSE](LICENSE).
+
+<!-- mcp-name: io.github.Hskim-droid/live-caption-pack -->

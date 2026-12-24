@@ -6,8 +6,15 @@ build-backend = "setuptools.build_meta"
 name = "live-caption-pack"
 version = "0.2.2"
 description = "오픈박스 2 · 번역 — 한국어와 영어 자막을 로컬에서 번역하고 대조합니다."
+readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Hskim-droid/live-caption-pack"
+Repository = "https://github.com/Hskim-droid/live-caption-pack"
+Issues = "https://github.com/Hskim-droid/live-caption-pack/issues"
 
 [project.scripts]
 openbox-translate = "caption_pack.cli:main"
