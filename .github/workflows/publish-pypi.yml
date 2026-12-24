@@ -21,6 +21,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install optional test extras (editor, test)
+        run: python -m pip install --upgrade pip && python -m pip install ".[editor,test]"
+
       - name: Run offline unit tests
         env:
           PYTHONDONTWRITEBYTECODE: "1"
