@@ -22,8 +22,14 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Standalone core install check (zero required deps)
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --no-deps .
+          openbox-translate --help
+
       - name: Install optional test extras (editor, test)
-        run: python3 -m pip install --upgrade pip && python3 -m pip install ".[editor,test]"
+        run: python3 -m pip install ".[editor,test]"
 
       - name: Run offline unit tests
         env:
@@ -39,8 +45,8 @@ jobs:
 
       - name: Zero-PII and local-path gate
         run: |
-          if grep -rnE '/Users/|/Volumes/|/private/|@gmail\.com' --exclude-dir=.git --exclude=LICENSE --exclude-dir=.github . ; then
-            echo "Forbidden local path or email detected" >&2
+          if grep -rnE '/Users/|/Volumes/|/private/|@gmail\.com|Alexandria|Hanlim|Hosang' --exclude-dir=.git --exclude=LICENSE --exclude-dir=.github . ; then
+            echo "Forbidden local path or PII detected" >&2
             exit 1
           fi
           echo "ZERO_PII_GATE_OK"
