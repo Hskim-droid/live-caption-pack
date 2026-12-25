@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "live-caption-pack"
-version = "0.2.2"
-description = "오픈박스 2 · 번역 — 한국어와 영어 자막을 로컬에서 번역하고 대조합니다."
+version = "0.2.3"
+description = "Offline-first SRT/WebVTT subtitle compatibility, deterministic review invalidation, and local KO/EN translation toolkit (CLI, MCP)."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
