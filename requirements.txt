@@ -1,5 +1,5 @@
 # Tested for the local web editor and tests. See pyproject.toml for optional extras.
-fastapi==0.168.3
+fastapi==0.169.1
 uvicorn==0.58.0
 websockets==17.4
 httpx==0.29.0
